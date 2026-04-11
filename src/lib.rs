@@ -62,9 +62,20 @@ impl CommandHandler for PlayerCountExecutor {
         server: pumpkin_plugin_api::Server,
         _args: pumpkin_plugin_api::command::ConsumedArgs,
     ) -> pumpkin_plugin_api::Result<i32, CommandError> {
+        // Checks Player Count
         let count = server.get_player_count();
-        let message = TextComponent::text(&format!("§6# of Players Online: §r§l§a{}", count));
-        sender.send_message(message);
+
+        // Checks if someone is running the command or if it was executed in the console
+        if let Some(_player) = sender.as_player() {
+            // Fun formatted text
+            let message = TextComponent::text(&format!("§6# of Players Online: §r§l§a{}", count));
+            sender.send_message(message);
+        } else {
+            // Boring unformatted text for console
+            let message = TextComponent::text(&format!("# of Players Online: {}", count));
+            sender.send_message(message);
+        }
+
 
         Ok(1)
     }
